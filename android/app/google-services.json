@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1097523617309",
+    "project_id": "futshal-booking",
+    "storage_bucket": "futshal-booking.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1097523617309:android:e02438153c4de35f9930f4",
+        "android_client_info": {
+          "package_name": "com.Silverline.Footsal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlP5TNP-iTwS_m-BhtV9H2LrzTeUe5zFo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1097523617309:android:9c31bab6d7be34589930f4",
+        "android_client_info": {
+          "package_name": "com.example.futsal_booking_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlP5TNP-iTwS_m-BhtV9H2LrzTeUe5zFo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
