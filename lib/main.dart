@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
@@ -11,7 +10,7 @@ import 'theme/theme_provider.dart';
 import 'theme/theme_selection_page.dart';
 import 'pages/payment_methods_page.dart';
 import 'pages/notifications_page.dart';
-import 'pages/reviews_page.dart';
+import 'pages/add_payment_method_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,6 +45,7 @@ class MyApp extends StatelessWidget {
               '/theme': (context) => const ThemeSelectionPage(),
               '/payment-methods': (context) => const PaymentMethodsPage(),
               '/notifications': (context) => const NotificationsPage(),
+              '/add-payment-method': (context) => const AddPaymentMethodPage(),
             },
           );
         },

@@ -15,12 +15,12 @@ class _PaymentMethodsPageState extends State<PaymentMethodsPage> {
   final PaymentService _paymentService = PaymentService();
   List<PaymentMethod> _paymentMethods = [];
   bool _isLoading = true;
-  User? _user;
+  // User? _user;
 
   @override
   void initState() {
     super.initState();
-    _user = FirebaseAuth.instance.currentUser;
+    // _user = FirebaseAuth.instance.currentUser;
     _loadPaymentMethods();
   }
 

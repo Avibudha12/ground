@@ -19,13 +19,47 @@ class PaymentService {
           .orderBy('createdAt', descending: true)
           .get();
 
-      return querySnapshot.docs
+      final methods = querySnapshot.docs
           .map((doc) => PaymentMethod.fromMap({...doc.data(), 'id': doc.id}))
           .toList();
+
+      // If no payment methods found, return demo payment method for prototype
+      if (methods.isEmpty) {
+        return _getDemoPaymentMethods();
+      }
+
+      return methods;
     } catch (e) {
       debugPrint('Error getting payment methods: $e');
-      return [];
+      // Return demo payment methods if there's an error
+      return _getDemoPaymentMethods();
     }
+  }
+
+  // Get demo payment methods for prototype
+  List<PaymentMethod> _getDemoPaymentMethods() {
+    return [
+      PaymentMethod(
+        id: 'demo_card_1',
+        userId: 'demo_user',
+        type: 'card',
+        name: 'John Doe',
+        cardNumber: '4111111111111111',
+        cardType: 'visa',
+        expiryDate: '12/25',
+        cvv: '123',
+        isDefault: true,
+        createdAt: DateTime.now(),
+      ),
+      PaymentMethod(
+        id: 'demo_paypal_1',
+        userId: 'demo_user',
+        type: 'paypal',
+        name: 'john.doe@example.com',
+        isDefault: false,
+        createdAt: DateTime.now(),
+      ),
+    ];
   }
 
   // Add new payment method

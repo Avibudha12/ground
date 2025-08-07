@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'models/ground.dart';
 import 'services/ground_service.dart';
 import 'services/auth_service.dart';
-import 'services/demo_booking_service.dart';
 import 'ground_detail_page.dart';
 import 'profile_page.dart';
 import 'theme/theme_provider.dart';
@@ -134,43 +133,6 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-
-            // Demo Booking Button (for testing)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.science,
-                        color: Theme.of(context).colorScheme.primary,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          'Quick Demo',
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                      TextButton.icon(
-                        onPressed: () => _addQuickDemo(),
-                        icon: const Icon(Icons.add, size: 16),
-                        label: const Text('Add Demo'),
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 8),
 
             // View Map Button
             Padding(
@@ -399,29 +361,5 @@ class _HomePageState extends State<HomePage> {
         child: const Icon(Icons.refresh, color: Colors.white),
       ),
     );
-  }
-
-  Future<void> _addQuickDemo() async {
-    final demoBookingService = DemoBookingService();
-
-    try {
-      await demoBookingService.addDemoBookings();
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Demo bookings added successfully!'),
-          backgroundColor: Colors.green,
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error adding demo bookings: $e'),
-          backgroundColor: Colors.red,
-        ),
-      );
-    }
   }
 }
